@@ -48,6 +48,9 @@ files you touched. There is no test suite yet.
 - **Analytics** is Plausible, loaded from the `<head>` in `nuxt.config.ts`.
   Outbound links and PDF/XML downloads are counted there, so links need no click
   handlers. Custom events go through `app/utils/analytics.ts`.
+- **Contact links:** each offer has its own `:email-link{offer="..."}`. The
+  offer's name becomes the email's subject and the `offer` property of the
+  "Email Click" event. A general contact link has no `offer`.
 - **The CV** is authored in a Reactive Resume instance that is reachable only
   from the owner's tailnet, so CI cannot fetch it. `scripts/sync-cv.mjs` pulls
   the resume tagged `master` and writes `public/nicholas-braun-cv.pdf`, which is
