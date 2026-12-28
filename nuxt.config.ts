@@ -13,7 +13,7 @@ const plausibleOptions = {
 // The blog stays published at /blog, but while this is false nothing points to
 // it: no RSS link in the footer or <head>, no blog entries in the sitemap. To
 // bring it back, set this to true and restore the navigation entry in
-// content/4.blog.md.
+// content/5.blog.md.
 const showBlog = false;
 
 export default defineNuxtConfig({

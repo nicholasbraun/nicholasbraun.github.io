@@ -19,8 +19,10 @@ const { showBlog } = useRuntimeConfig().public;
   background: var(--code-bg);
   border: 1px solid var(--border-color);
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
-  gap: var(--s-2);
+  gap: 0 var(--s-2);
   font-size: 0.75rem;
 }
 

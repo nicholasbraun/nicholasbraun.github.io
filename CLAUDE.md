@@ -37,9 +37,11 @@ files you touched. There is no test suite yet.
   usable from Markdown via MDC (`::client-logos`, `:email-link{}`).
 - **RSS and sitemap** are server routes in `server/routes/`, prerendered at
   build time (`nitro.prerender.routes` in `nuxt.config.ts`).
-- **Engineering and projects:** the engineering page offers Nicholas as a team
-  member billed by time and as fixed-price engagements, and the projects page is
-  the past work behind them. The two link to each other.
+- **Engineering, consulting and projects:** the engineering page offers Nicholas
+  as a team member billed by time and as fixed-price engagements, and the
+  projects page is the past work behind them. The two link to each other. The
+  consulting page offers engagements that help a client's own team build. The
+  projects page links to it, but isn't presented as proof of that offer.
 - **Old URLs** forward through `routeRules` in `nuxt.config.ts`: the static
   build writes each one as a page with a meta refresh, because GitHub Pages has
   no server redirects.

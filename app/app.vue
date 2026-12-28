@@ -146,6 +146,14 @@ h3[id] {
   scroll-margin-top: 4.5rem;
 }
 
+/* The navigation's links take two rows here, see MainNavigation.vue. */
+@media (max-width: 520px) {
+  h2[id],
+  h3[id] {
+    scroll-margin-top: 6rem;
+  }
+}
+
 h3 {
   font-size: 1rem;
   font-weight: 600;
