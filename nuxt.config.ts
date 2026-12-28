@@ -35,7 +35,7 @@ export default defineNuxtConfig({
         {
           name: "description",
           content:
-            "Nicholas Braun — fullstack engineer with a strong backend focus. Go, Node.js and TypeScript on the server, React and Vue on the client.",
+            "Nicholas Braun — Senior Backend & AI Engineer, freelance. Backends and fullstack products in Go, TypeScript and Node.js, with AI features where they earn their place.",
         },
         { property: "og:type", content: "website" },
         { property: "og:site_name", content: "Nicholas Braun" },
