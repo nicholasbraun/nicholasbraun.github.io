@@ -44,7 +44,8 @@ files you touched. There is no test suite yet.
   projects page links to it, but isn't presented as proof of that offer.
 - **Old URLs** forward through `routeRules` in `nuxt.config.ts`: the static
   build writes each one as a page with a meta refresh, because GitHub Pages has
-  no server redirects.
+  no server redirects. List the path in `nitro.prerender.routes` too, because no
+  page links to it.
 - **Analytics** is Plausible, loaded from the `<head>` in `nuxt.config.ts`.
   Outbound links and PDF/XML downloads are counted there, so links need no click
   handlers. Custom events go through `app/utils/analytics.ts`.

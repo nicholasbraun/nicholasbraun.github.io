@@ -37,6 +37,12 @@ and price, as the engineering page and the consulting page offer them.
 
 _Avoid_: project (for client work), gig
 
+**Offer**: One thing a client can enquire about on the site: an engagement, or
+Nicholas joining the client's team, billed by time. Each offer has a name and a
+contact link of its own.
+
+_Avoid_: service, engagement (for joining a team)
+
 **Client work**: All the work done for one client or employer over a period,
 freelance or employed: one item in the CV's work experience. It can hold several
 engagements.
@@ -63,8 +69,9 @@ Always started by hand, never on a schedule.
 
 _Avoid_: deploy, release
 
-**Engineering page**: The site page with the engagements in which Nicholas
-builds something for the client, AI features and backends alike.
+**Engineering page**: The site page with the offers in which Nicholas builds
+something for the client, AI features and backends alike: joining the client's
+team, or a fixed-price engagement.
 
 _Avoid_: services page
 
