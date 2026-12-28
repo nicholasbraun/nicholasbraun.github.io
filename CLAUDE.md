@@ -25,7 +25,7 @@ files you touched. There is no test suite yet.
 
 - **Pages are content.** `content.config.ts` defines the collections:
   `content/*.md` are the site's pages, `content/blog/*.md` the blog posts. The
-  numeric filename prefix (`1.index.md`, `2.services.md`) orders the main
+  numeric filename prefix (`1.index.md`, `2.engineering.md`) orders the main
   navigation, and each page's `navigation.title` is its nav label
   (`navigation: false` keeps a page out of it). `app/pages/[...slug].vue`
   renders every page; `app/pages/blog/` renders the blog.
@@ -37,9 +37,12 @@ files you touched. There is no test suite yet.
   usable from Markdown via MDC (`::client-logos`, `:email-link{}`).
 - **RSS and sitemap** are server routes in `server/routes/`, prerendered at
   build time (`nitro.prerender.routes` in `nuxt.config.ts`).
-- **Services and projects:** the services page offers fixed-price engagements,
-  and the projects page is the past work behind them. The two link to each
-  other.
+- **Engineering and projects:** the engineering page offers Nicholas as a team
+  member billed by time and as fixed-price engagements, and the projects page is
+  the past work behind them. The two link to each other.
+- **Old URLs** forward through `routeRules` in `nuxt.config.ts`: the static
+  build writes each one as a page with a meta refresh, because GitHub Pages has
+  no server redirects.
 - **Analytics** is Plausible, loaded from the `<head>` in `nuxt.config.ts`.
   Outbound links and PDF/XML downloads are counted there, so links need no click
   handlers. Custom events go through `app/utils/analytics.ts`.
