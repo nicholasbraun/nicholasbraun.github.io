@@ -33,7 +33,7 @@ _Avoid_: public CV, master CV (for the download)
 ### Work
 
 **Engagement**: One contracted piece of work for a client, with its own scope
-and price, as the services page offers them.
+and price, as the engineering page and the consulting page offer them.
 
 _Avoid_: project (for client work), gig
 
@@ -48,6 +48,12 @@ client, as listed under the CV's personal projects.
 
 _Avoid_: side project, project (unqualified)
 
+**Agent workflow**: The way of working with coding agents that Nicholas uses and
+sets up for clients: written specs, small tickets, independent review and human
+approval at the points that matter. Its files are never published.
+
+_Avoid_: AI workflow (reads as process automation), agentic framework
+
 ### Site
 
 **Publish (a CV)**: To bring the site in line with the CVs in Reactive Resume
@@ -57,9 +63,19 @@ Always started by hand, never on a schedule.
 
 _Avoid_: deploy, release
 
+**Engineering page**: The site page with the engagements in which Nicholas
+builds something for the client, AI features and backends alike.
+
+_Avoid_: services page
+
+**Consulting page**: The site page with the engagements in which Nicholas helps
+a client's team build, such as setting up the agent workflow.
+
+_Avoid_: services page
+
 **Projects page**: The site page that gives a curated account of all client work
 and every personal project, written for prospective clients. Every claim on it
-is backed by the English master CV; the wording and selection of highlights are
-its own.
+is backed by the English master CV or, for a personal project, by its public
+repository; the wording and selection of highlights are its own.
 
 _Avoid_: portfolio, CV page
