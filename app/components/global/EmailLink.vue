@@ -3,8 +3,9 @@ const { offer } = defineProps<{
   /**
    * Name of the offer this link is the contact for. It becomes the email's
    * subject, is reported with the click and is read out by screen readers after
-   * the address. Leave it out for a general contact link, whose email has no
-   * subject and whose click names no offer.
+   * the link's text, "Ask about this". Leave it out for a general contact link,
+   * which shows the address, whose email has no subject and whose click names no
+   * offer.
    */
   offer?: string;
 }>();
@@ -35,10 +36,24 @@ function open(event: MouseEvent) {
 </script>
 
 <template>
-  <!-- Kept on one line, and left unformatted on purpose: whitespace between
-       these parts would land in the middle of the rendered address. -->
-  <!-- prettier-ignore -->
-  <a class="email" role="link" tabindex="0" :href="href" @mouseenter="reveal" @focus="reveal" @click="open">{{ user }}@<span>notmydomain.</span><span>{{ domain }}.</span><span>alsonotmydomain.</span>{{ tld }}<span v-if="offer" class="offer">, {{ offer }}</span></a>
+  <a
+    class="email"
+    :class="{ standalone: offer }"
+    role="link"
+    tabindex="0"
+    :href="href"
+    @mouseenter="reveal"
+    @focus="reveal"
+    @click="open"
+  >
+    <template v-if="offer"
+      >Ask about this<span class="offer">: {{ offer }}</span></template
+    >
+    <!-- Kept on one line, and left unformatted on purpose: whitespace between
+         these parts would land in the middle of the rendered address. -->
+    <!-- prettier-ignore -->
+    <template v-else>{{ user }}@<span>notmydomain.</span><span>{{ domain }}.</span><span>alsonotmydomain.</span>{{ tld }}</template>
+  </a>
 </template>
 
 <style scoped>
@@ -48,6 +63,14 @@ function open(event: MouseEvent) {
   cursor: pointer;
 }
 
+/* An offer's link stands alone in its Markdown paragraph, and Nuxt Content drops
+   the <p> around a component that does, so the link spaces itself like one. */
+.standalone {
+  display: block;
+  width: fit-content;
+  margin: 0 0 var(--s-4);
+}
+
 /* Of the address's spans only the second is real; the decoys stay in the markup
    for scrapers but are pulled from the render tree, so screen readers read the
    address right. */
@@ -55,9 +78,8 @@ function open(event: MouseEvent) {
   display: none;
 }
 
-/* Tells links to the same address apart in a screen reader's list of links.
-   Clipped rather than display: none, which would drop it from the link's name,
-   and unselectable, so that copying the address doesn't take it along. */
+/* Tells the offers' links apart in a screen reader's list of links. Clipped
+   rather than display: none, which would drop it from the link's name. */
 .offer {
   position: absolute;
   width: 1px;
@@ -65,6 +87,5 @@ function open(event: MouseEvent) {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-  user-select: none;
 }
 </style>
