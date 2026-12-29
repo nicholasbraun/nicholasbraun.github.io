@@ -32,7 +32,9 @@
   --bg-color: #eff1f5;
   --text-color: #4c4f69;
   --text-muted: #8c8fa1;
-  --link-color: #1e66f5;
+  /* Latte's blue (#1e66f5), darkened: it reaches only 4.3:1 on --bg-color, and
+     WCAG AA asks for 4.5:1. */
+  --link-color: #185de6;
   --link-hover-color: #7287fd;
   --accent: #8839ef;
   --border-color: #ccd0da;
@@ -88,6 +90,15 @@ a {
   transition: color 0.15s ease;
 }
 
+/* Colour alone is too weak a cue to tell a link from the text around it. Links
+   in lists that aren't running text, such as the navigation's, reset this in
+   their own component. */
+p a,
+li a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 a:hover {
   color: var(--link-hover-color);
 }
@@ -140,7 +151,8 @@ h2 {
   color: var(--accent);
 }
 
-/* Keep a heading reached via a #anchor link clear of the sticky navigation. */
+/* Keep a heading reached via a #anchor link clear of the navigation, which is
+   sticky on wide screens. */
 h2[id],
 h3[id] {
   scroll-margin-top: 4.5rem;

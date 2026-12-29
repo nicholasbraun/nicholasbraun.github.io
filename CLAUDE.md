@@ -25,7 +25,7 @@ files you touched. There is no test suite yet.
 
 - **Pages are content.** `content.config.ts` defines the collections:
   `content/*.md` are the site's pages, `content/blog/*.md` the blog posts. The
-  numeric filename prefix (`1.index.md`, `2.services.md`) orders the main
+  numeric filename prefix (`1.index.md`, `2.engineering.md`) orders the main
   navigation, and each page's `navigation.title` is its nav label
   (`navigation: false` keeps a page out of it). `app/pages/[...slug].vue`
   renders every page; `app/pages/blog/` renders the blog.
@@ -37,12 +37,23 @@ files you touched. There is no test suite yet.
   usable from Markdown via MDC (`::client-logos`, `:email-link{}`).
 - **RSS and sitemap** are server routes in `server/routes/`, prerendered at
   build time (`nitro.prerender.routes` in `nuxt.config.ts`).
-- **Services and projects:** the services page offers fixed-price engagements,
-  and the projects page is the past work behind them. The two link to each
-  other.
+- **Engineering, consulting and projects:** the engineering page offers Nicholas
+  as a team member billed by time and as fixed-price engagements, and the
+  projects page is the past work behind them. The two link to each other. The
+  consulting page offers engagements that help a client's own team build. The
+  projects page links to it, but isn't presented as proof of that offer.
+- **Old URLs** forward through `routeRules` in `nuxt.config.ts`: the static
+  build writes each one as a page with a meta refresh, because GitHub Pages has
+  no server redirects. The rule is enough on its own: Nuxt prerenders its path
+  without an entry in `nitro.prerender.routes`.
 - **Analytics** is Plausible, loaded from the `<head>` in `nuxt.config.ts`.
   Outbound links and PDF/XML downloads are counted there, so links need no click
   handlers. Custom events go through `app/utils/analytics.ts`.
+- **Contact links:** each offer has its own `:email-link{offer="..."}`, which
+  reads "Ask about this". The offer's name becomes the email's subject, the
+  `offer` property of the "Email Click" event and, visually hidden, part of the
+  link's accessible name. A general contact link has no `offer` and shows the
+  address; each page has at most one.
 - **The CV** is authored in a Reactive Resume instance that is reachable only
   from the owner's tailnet, so CI cannot fetch it. `scripts/sync-cv.mjs` pulls
   the resume tagged `master` and writes `public/nicholas-braun-cv.pdf`, which is

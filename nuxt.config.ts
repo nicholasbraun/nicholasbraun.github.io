@@ -13,7 +13,7 @@ const plausibleOptions = {
 // The blog stays published at /blog, but while this is false nothing points to
 // it: no RSS link in the footer or <head>, no blog entries in the sitemap. To
 // bring it back, set this to true and restore the navigation entry in
-// content/4.blog.md.
+// content/5.blog.md.
 const showBlog = false;
 
 export default defineNuxtConfig({
@@ -35,7 +35,7 @@ export default defineNuxtConfig({
         {
           name: "description",
           content:
-            "Nicholas Braun — fullstack engineer with a strong backend focus. Go, Node.js and TypeScript on the server, React and Vue on the client.",
+            "Nicholas Braun — Senior Backend & AI Engineer, freelance. Backends and fullstack products in Go, TypeScript and Node.js, with AI features where they earn their place.",
         },
         { property: "og:type", content: "website" },
         { property: "og:site_name", content: "Nicholas Braun" },
@@ -93,6 +93,12 @@ export default defineNuxtConfig({
         },
       ],
     },
+  },
+  // Keeps old /services links working. GitHub Pages can't redirect, so the build
+  // prerenders each redirect rule as a page that forwards. The rule alone is
+  // enough: Nuxt adds its path to the prerendered routes.
+  routeRules: {
+    "/services": { redirect: { to: "/engineering", statusCode: 301 } },
   },
   nitro: {
     prerender: {

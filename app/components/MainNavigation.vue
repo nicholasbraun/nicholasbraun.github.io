@@ -28,8 +28,7 @@ const { data: nav } = await useAsyncData("navigation", () => {
 <style scoped>
 nav {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   gap: var(--s-3);
   padding: var(--s-3) 0;
   margin-bottom: var(--s-6);
@@ -50,15 +49,18 @@ nav {
 }
 
 @keyframes blink {
-  50% { opacity: 0; }
+  50% {
+    opacity: 0;
+  }
 }
 
 .main-nav {
   list-style: none;
   padding: 0;
   display: flex;
+  flex-wrap: wrap;
   margin: 0;
-  gap: var(--s-2);
+  gap: 0 var(--s-2);
 }
 
 .main-nav-item {
@@ -82,37 +84,27 @@ nav {
   color: var(--text-color);
 }
 
-/* Sits opposite the page links, and wraps onto its own right-aligned line on
-   screens too narrow to hold both — the page links already fill the row at
-   320px. The download itself is counted by Plausible's fileDownloads option,
-   so no click handler is needed here. */
+/* Sits opposite the page links. The download itself is counted by Plausible's
+   fileDownloads option, so no click handler is needed here. */
 .cv-link {
   margin-left: auto;
 }
 
-/* With four page links the row no longer fits common phone widths (390px)
-   at full size, so narrow screens get slightly smaller links and tighter
-   gaps. Below ~350px the cv link still wraps onto its own line as above. */
-@media (max-width: 440px) {
+/* Below this width the page links no longer fit on one row with the prompt and
+   the cv link. The list is kept too narrow for three links, so that they wrap
+   two by two instead of leaving the last one alone on its row. The breakpoint
+   and the cap are in em and rem, so that they grow with the links when the
+   reader sets a larger text size. The menu scrolls away here: with large text
+   it can take four rows, which would cover much of the screen and the heading
+   an anchor link jumps to. */
+@media (max-width: 32.5em) {
   nav {
+    position: static;
     gap: var(--s-2);
   }
 
   .main-nav {
-    gap: var(--s-1);
-  }
-
-  .main-nav-item a,
-  .cv-link {
-    font-size: 0.8rem;
-  }
-}
-
-/* Keeps the page links on the prompt's row down to 320px. */
-@media (max-width: 350px) {
-  .main-nav-item a,
-  .cv-link {
-    font-size: 0.75rem;
+    max-width: 15.75rem;
   }
 }
 </style>

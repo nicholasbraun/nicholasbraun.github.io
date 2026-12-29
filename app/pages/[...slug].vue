@@ -47,7 +47,7 @@ useHead({
             "@type": "Person",
             name: "Nicholas Braun",
             url: siteUrl,
-            jobTitle: "Fullstack Engineer",
+            jobTitle: "Senior Backend & AI Engineer",
             alumniOf: {
               "@type": "CollegeOrUniversity",
               name: "Technische Universität Berlin",
