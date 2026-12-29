@@ -95,15 +95,15 @@ export default defineNuxtConfig({
     },
   },
   // Keeps old /services links working. GitHub Pages can't redirect, so the build
-  // prerenders each rule as a page that forwards; its path has to be listed in
-  // nitro.prerender.routes too, because no page links to it.
+  // prerenders each redirect rule as a page that forwards. The rule alone is
+  // enough: Nuxt adds its path to the prerendered routes.
   routeRules: {
     "/services": { redirect: { to: "/engineering", statusCode: 301 } },
   },
   nitro: {
     prerender: {
       autoSubfolderIndex: false,
-      routes: ["/rss.xml", "/sitemap.xml", "/services"],
+      routes: ["/rss.xml", "/sitemap.xml"],
     },
   },
   content: {
