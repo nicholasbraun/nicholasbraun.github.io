@@ -58,8 +58,8 @@ function open(event: MouseEvent) {
 
 <style scoped>
 .email {
-  /* Stays inline: flex items are block-level boxes, which would make a copied
-     address paste with line breaks between the parts. */
+  /* Not a flex container: flex items are block-level boxes, which would make a
+     copied address paste with line breaks between the parts. */
   cursor: pointer;
 }
 

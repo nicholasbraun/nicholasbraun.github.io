@@ -90,8 +90,9 @@ a {
   transition: color 0.15s ease;
 }
 
-/* Colour alone is too weak a cue to tell a link from the text around it. Heading
-   links and the navigation stay without an underline. */
+/* Colour alone is too weak a cue to tell a link from the text around it. Links
+   in lists that aren't running text, such as the navigation's, reset this in
+   their own component. */
 p a,
 li a {
   text-decoration: underline;
@@ -150,7 +151,8 @@ h2 {
   color: var(--accent);
 }
 
-/* Keep a heading reached via a #anchor link clear of the sticky navigation. */
+/* Keep a heading reached via a #anchor link clear of the navigation, which is
+   sticky on wide screens. */
 h2[id],
 h3[id] {
   scroll-margin-top: 4.5rem;
