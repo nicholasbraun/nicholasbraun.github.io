@@ -37,8 +37,9 @@ Folgende Daten werden anonymisiert erfasst:
 - Browsertyp und Betriebssystem
 - Gerätetyp (Desktop/Mobil)
 - Land des Besuchers (basierend auf anonymisierter IP-Adresse)
-- Klicks auf externe Links, auf die angezeigte E-Mail-Adresse und auf Dateien
-  wie den RSS-Feed
+- Klicks auf externe Links und auf Dateien wie den RSS-Feed
+- Klicks auf die angezeigte E-Mail-Adresse; gehört der Kontaktlink zu einem
+  Angebot, auch der Name dieses Angebots
 - Aufrufe nicht vorhandener Seiten (Fehlerseite 404)
 
 Diese Interaktionen werden als anonyme Ereignisse ohne Personenbezug gezählt.
