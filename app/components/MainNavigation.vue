@@ -92,17 +92,19 @@ nav {
 
 /* Below this width the page links no longer fit on one row with the prompt and
    the cv link. The list is kept too narrow for three links, so that they wrap
-   two by two instead of leaving the last one alone on its row.
-   app.vue repeats this width to keep headings clear of the taller navigation
-   (scroll-margin-top), because media queries can't read a custom property.
-   Change both together. */
-@media (max-width: 520px) {
+   two by two instead of leaving the last one alone on its row. The breakpoint
+   and the cap are in em and rem, so that they grow with the links when the
+   reader sets a larger text size. The menu scrolls away here: with large text
+   it can take four rows, which would cover much of the screen and the heading
+   an anchor link jumps to. */
+@media (max-width: 32.5em) {
   nav {
+    position: static;
     gap: var(--s-2);
   }
 
   .main-nav {
-    max-width: 28ch;
+    max-width: 15.75rem;
   }
 }
 </style>
