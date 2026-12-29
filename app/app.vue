@@ -90,8 +90,10 @@ a {
   transition: color 0.15s ease;
 }
 
-/* Colour alone is too weak a cue to tell a link from the text around it. */
-p a {
+/* Colour alone is too weak a cue to tell a link from the text around it. Heading
+   links and the navigation stay without an underline. */
+p a,
+li a {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
