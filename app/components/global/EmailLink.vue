@@ -2,8 +2,9 @@
 const { offer } = defineProps<{
   /**
    * Name of the offer this link is the contact for. It becomes the email's
-   * subject and is reported with the click. Leave it out for a general contact
-   * link, whose email has no subject and whose click names no offer.
+   * subject, is reported with the click and is read out by screen readers after
+   * the address. Leave it out for a general contact link, whose email has no
+   * subject and whose click names no offer.
    */
   offer?: string;
 }>();
@@ -37,7 +38,7 @@ function open(event: MouseEvent) {
   <!-- Kept on one line, and left unformatted on purpose: whitespace between
        these parts would land in the middle of the rendered address. -->
   <!-- prettier-ignore -->
-  <a class="email" role="link" tabindex="0" :href="href" @mouseenter="reveal" @focus="reveal" @click="open">{{ user }}@<span>notmydomain.</span><span>{{ domain }}.</span><span>alsonotmydomain.</span>{{ tld }}</a>
+  <a class="email" role="link" tabindex="0" :href="href" @mouseenter="reveal" @focus="reveal" @click="open">{{ user }}@<span>notmydomain.</span><span>{{ domain }}.</span><span>alsonotmydomain.</span>{{ tld }}<span v-if="offer" class="offer">, {{ offer }}</span></a>
 </template>
 
 <style scoped>
@@ -47,9 +48,23 @@ function open(event: MouseEvent) {
   cursor: pointer;
 }
 
-/* Only the second span is real; the decoys stay in the markup for scrapers but
-   are pulled from the render tree, so screen readers read the address right. */
-.email > :not(span:nth-child(2)) {
+/* Of the address's spans only the second is real; the decoys stay in the markup
+   for scrapers but are pulled from the render tree, so screen readers read the
+   address right. */
+.email > :not(span:nth-child(2), .offer) {
   display: none;
+}
+
+/* Tells links to the same address apart in a screen reader's list of links.
+   Clipped rather than display: none, which would drop it from the link's name,
+   and unselectable, so that copying the address doesn't take it along. */
+.offer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  user-select: none;
 }
 </style>
