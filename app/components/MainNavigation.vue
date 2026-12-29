@@ -92,7 +92,10 @@ nav {
 
 /* Below this width the page links no longer fit on one row with the prompt and
    the cv link. The list is kept too narrow for three links, so that they wrap
-   two by two instead of leaving the last one alone on its row. */
+   two by two instead of leaving the last one alone on its row.
+   app.vue repeats this width to keep headings clear of the taller navigation
+   (scroll-margin-top), because media queries can't read a custom property.
+   Change both together. */
 @media (max-width: 520px) {
   nav {
     gap: var(--s-2);
